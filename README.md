@@ -1,19 +1,61 @@
-# integration.md
+<h1 align="center">integration.md</h1>
 
-An open draft for writing integration guides that developers can hand to a coding agent. A guide takes a specific request from account setup through a working sandbox or a safe, read-only exercise.
+<p align="center"><strong>One file from a service integration request to a verified result.</strong></p>
 
-## Try a guide
+<p align="center">
+  <a href="#try-it">Try a guide</a> ·
+  <a href="templates/integration.md">Use the template</a> ·
+  <a href="SPEC.md">Read the draft spec</a>
+</p>
 
-1. Open the [Stripe Checkout example](examples/stripe-checkout/integration.md) or the [GitHub Issues example](examples/github-issues/integration.md).
-2. Hand the agent the raw Markdown URL or attach the file. Include your request and run the agent in the repository where the integration belongs.
-3. Ask for the verification report from the guide. The GitHub example gives you a quick way to try the format without creating an account or supplying a token.
+<p align="center"><sub>Proposed Markdown convention · Draft v0.1</sub></p>
 
-> Use the attached integration.md to add a command that lists the ten newest open GitHub issues. Adapt it to this repository, run the documented checks, and report the evidence.
+Give a developer or coding agent one guide for one concrete task. The file covers the recommended API, account setup, implementation steps, and what to look for when testing.
 
-## Write a guide
+```mermaid
+flowchart LR
+    request["Your request"] --> guide["integration.md"]
+    guide --> code["Implementation"]
+    code --> evidence["Verification"]
+```
 
-Copy the [template](templates/integration.md), fill in the sections, and check it against the [draft specification](SPEC.md). Publish the guide on a stable URL and link it next to the service's quickstart. Label community examples as such and link the provider docs they depend on.
+## Try it
 
-To evaluate the draft, give two agents the same starter app and request. Compare runs using the vendor docs alone with runs that start from an integration guide. Track whether each run reaches the acceptance checks, how many clarifications it needs, and where it guesses incorrectly.
+| Example | What you'll verify | What you need |
+| --- | --- | --- |
+| [GitHub Issues](examples/github-issues/integration.md) | A command lists open issues from a public repository and filters out pull requests. | Network access. No API credentials. |
+| [Stripe Checkout](examples/stripe-checkout/integration.md) | A test card payment triggers a signed webhook and updates the order to paid. | A Stripe sandbox and the Stripe CLI. |
 
-The included guides are community-authored examples based on official documentation.
+Start with GitHub Issues. Attach the guide or pass its raw Markdown URL to a coding agent in the repository where you want the integration. Then give it a request like this.
+
+```text
+Use the attached integration.md to add a command that lists the ten newest
+open issues in a public GitHub repository. Follow this project's conventions,
+run the guide's verification steps, and report the evidence and any blockers.
+```
+
+The examples are community-authored and link to the official provider docs.
+
+## What's in a guide
+
+| Section | What it answers |
+| --- | --- |
+| **Metadata** | Which service, environment, and format version does this guide cover? |
+| **Applicability** | Does this recipe fit the request? |
+| **Prerequisites** | What tools, permissions, and account setup are needed? |
+| **Implementation** | Which calls should the app make, in what order, and how should it handle errors? |
+| **Verification** | What should I run, and what result counts as success? |
+| **References** | Where can I confirm the API contract and provider guidance? |
+
+## Write and publish a guide
+
+1. **Copy the template.** Pick a single outcome, such as accepting a one-time payment or reading public issues. [Open the template](templates/integration.md)
+2. **Write the acceptance check.** Name the sandbox or read-only environment and describe the response, event, or state change a reader should observe.
+3. **Try it in a real project.** Give the guide and a realistic request to a coding agent. Note where it still needs a human decision or missing setup.
+4. **Publish beside your quickstart.** Give the guide a stable URL and link to the API reference, SDK examples, and any relevant OpenAPI, skill, or MCP resources. [Read the draft specification](SPEC.md)
+
+## Help shape the draft
+
+Try the same integration with vendor docs alone and then with an `integration.md` guide. Did both reach the acceptance check? How many clarifications did each need? Where did the agent guess?
+
+[Open an issue](https://github.com/Mandres07/integration-md/issues/new) with the service, the request, and what the guide needed to get you to a verified result.
